@@ -1,0 +1,28 @@
+# Docker ignore file
+
+# Virtual environment
+venv/
+.env
+*.pyc
+__pycache__/
+
+# Logs
+*.log
+logs/
+
+# IDE files
+.idea/
+.vscode/
+
+# macOS files
+.DS_Store
+
+# Python test and coverage
+.htmlcov/
+.tox/
+.coverage
+*.cover
+
+# Git files
+.git/
+.gitignore
