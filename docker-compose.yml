@@ -2,28 +2,21 @@ services:
   imap-mcp:
     build: .
     container_name: imap-mcp-server
-    command: python server_new.py
+    command: python mcp_server.py
     ports:
-      - "8080:8080"
+      - "8000:8000"
     environment:
       - IMAP_HOST=host.docker.internal
       - IMAP_PORT=1143
       - IMAP_SSL=false
       - IMAP_CERT_FILE=certs/cert.pem
-      - MCP_HOST=0.0.0.0
-      - MCP_PORT=8080
-      - AUTH_REQUIRED=true
       - PROTON_BRIDGE_USERNAME=${PROTON_BRIDGE_USERNAME}
       - PROTON_BRIDGE_PASSWORD=${PROTON_BRIDGE_PASSWORD}
       - LOG_LEVEL=INFO
-      - LOG_FILE=/app/logs/server.log
+      - LOG_FILE=/app/server.log
+      - MCP_TRANSPORT=streamable-http
+      - MCP_PORT=8000
     volumes:
       - ./certs:/app/certs
-      - ./logs:/app/logs:rw
+      - ./server.log:/app/server.log:rw
     restart: unless-stopped
-    networks:
-      - imap-network
-
-networks:
-  imap-network:
-    driver: bridge
